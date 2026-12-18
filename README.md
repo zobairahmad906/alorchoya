@@ -52,6 +52,6 @@ The backend health endpoint checks both the application and database:
 
 ## VPS deployment with GitHub Actions
 
-Production uses separate, immutable backend and storefront images from GitHub Container Registry (GHCR). A push to `main` builds and publishes both images. When the VPS SSH secrets are configured, the same workflow copies the Compose/Nginx deployment files to the VPS, runs database migrations, ensures the MinIO bucket exists, and starts the new release. The production stack has no public database or MinIO ports; Cloudflare Tunnel reaches Nginx inside the Compose network.
+Production uses separate, immutable backend and storefront images from GitHub Container Registry (GHCR). A push to `main` builds and publishes both `linux/amd64` and `linux/arm64` variants. When the VPS SSH secrets are configured, the same workflow copies the Compose/Nginx deployment files to the VPS, runs database migrations, ensures the MinIO bucket exists, and starts the new release. The production stack has no public database or MinIO ports; Cloudflare Tunnel reaches Nginx inside the Compose network.
 
 Follow [`deploy/README.md`](deploy/README.md) for first-time VPS setup, the required GitHub secrets, tunnel routing, data migration, and backups. Use `.env.production.example` as the private VPS environment template. Never put its filled copy, SSH private key, Django key, database password, MinIO password, or tunnel token in Git.
