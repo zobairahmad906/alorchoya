@@ -427,6 +427,7 @@ from django.utils.decorators import method_decorator
 class AdminLoginView(APIView):
     permission_classes = (permissions.AllowAny,)
     authentication_classes = []
+    throttle_scope = "admin_login"
 
     def post(self, request):
         from django.contrib.auth import authenticate, login

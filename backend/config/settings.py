@@ -109,7 +109,7 @@ REST_FRAMEWORK = {
     ],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.AnonRateThrottle", "rest_framework.throttling.ScopedRateThrottle"],
-    "DEFAULT_THROTTLE_RATES": {"anon": "120/minute", "orders": "10/minute", "reviews": "10/hour"},
+    "DEFAULT_THROTTLE_RATES": {"anon": "120/minute", "admin_login": "5/minute", "orders": "10/minute", "reviews": "10/hour"},
 }
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

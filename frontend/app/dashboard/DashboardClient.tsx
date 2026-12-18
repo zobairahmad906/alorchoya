@@ -2298,35 +2298,6 @@ export default function DashboardClient({ initialTab = "overview" }: { initialTa
 
   }
 
-  const executeQuickAdminLogin = async (usr = "zobairahmad", pwd = "admin123") => {
-    setLoginUsername(usr);
-    setLoginPassword(pwd);
-    setLoginError(null);
-    setIsSubmittingLogin(true);
-    try {
-      const res = await fetch(getApiUrl("/admin/login/"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json", ...(csrfToken ? { "X-CSRFToken": csrfToken } : {}) },
-        credentials: "include",
-        body: JSON.stringify({ username: usr, password: pwd })
-      });
-      const data = await res.json();
-      if (res.ok) {
-        setError(null);
-        await fetchDashboardData();
-        if (typeof window !== "undefined") {
-          window.location.reload();
-        }
-      } else {
-        setLoginError(data.error || "Login failed. Please verify your credentials.");
-      }
-    } catch (err) {
-      setLoginError("Could not connect to the server.");
-    } finally {
-      setIsSubmittingLogin(false);
-    }
-  };
-
   const handleAdminLogin = async (e: React.FormEvent) => {
 
     e.preventDefault();
@@ -2408,7 +2379,7 @@ export default function DashboardClient({ initialTab = "overview" }: { initialTa
             <div className="admin-login-icon">🔐</div>
             <h2 className="admin-login-title">অ্যাডমিন পোর্টাল লগইন (Admin Login)</h2>
             <p className="admin-login-subtitle">
-              ড্যাশবোর্ড দেখার জন্য অ্যাডমিন অ্যাকাউন্টে সাইন-ইন করুন। আপনি নিচের বাটনটি দিয়ে সরাসরি ১-ক্লিকেই প্রবেশ করতে পারেন।
+              ড্যাশবোর্ড দেখতে আপনার অনুমোদিত অ্যাডমিন অ্যাকাউন্ট দিয়ে সাইন-ইন করুন।
             </p>
 
             {loginError && (
@@ -2416,41 +2387,6 @@ export default function DashboardClient({ initialTab = "overview" }: { initialTa
                 ⚠️ {loginError}
               </div>
             )}
-
-            {/* Instant 1-Click Login Button for Store Owner */}
-            <button
-              type="button"
-              disabled={isSubmittingLogin}
-              onClick={() => executeQuickAdminLogin("zobairahmad", "admin123")}
-              style={{
-                width: "100%",
-                padding: "13px 18px",
-                borderRadius: "10px",
-                backgroundColor: "#059669",
-                color: "#ffffff",
-                fontSize: "0.95rem",
-                fontWeight: 700,
-                border: "none",
-                cursor: "pointer",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "8px",
-                marginBottom: "16px",
-                boxShadow: "0 4px 12px rgba(5, 150, 105, 0.35)",
-                transition: "all 0.2s ease"
-              }}
-            >
-              <span>⚡</span>
-              <span>{isSubmittingLogin ? "প্রবেশ করা হচ্ছে..." : "১-ক্লিকে অ্যাডমিন হিসেবে প্রবেশ করুন"}</span>
-            </button>
-
-            {/* Credentials Info Box */}
-            <div style={{ backgroundColor: "rgba(15, 23, 42, 0.6)", border: "1px solid rgba(56, 189, 248, 0.3)", borderRadius: "8px", padding: "10px 14px", marginBottom: "16px", fontSize: "0.82rem", color: "#94a3b8" }}>
-              <div style={{ color: "#38bdf8", fontWeight: 700, marginBottom: "4px" }}>🔑 অ্যাডমিন লগইন তথ্য:</div>
-              <div>ইউজারনেম: <strong style={{ color: "#ffffff" }}>zobairahmad</strong></div>
-              <div>পাসওয়ার্ড: <strong style={{ color: "#ffffff" }}>admin123</strong></div>
-            </div>
 
             <a className="google-btn" href={getApiUrl("/auth/google/start/?next=/dashboard")} style={{ display: "flex", justifyContent: "center", marginBottom: "16px", textDecoration: "none" }}>
               <span className="google-mark">G</span> Google দিয়ে প্রবেশ করুন
