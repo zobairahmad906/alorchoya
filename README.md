@@ -28,13 +28,13 @@ Cart state stays in the browser's local storage. Orders are persisted in Postgre
 
 ## Cloudflare Tunnel
 
-This project includes an Nginx reverse proxy and `cloudflared` service. In Cloudflare Zero Trust, point these published application hostnames to `http://nginx:80`:
+This project includes an Nginx reverse proxy and `cloudflared` service. In Cloudflare Zero Trust, add these published application hostnames and point each to `http://nginx:80`:
 
-- `alorchoya.newsmartagent.com` → storefront
-- `api-alorchoya.newsmartagent.com` → Django API
-- `minio-alorchoya.newsmartagent.com` → public product-image bucket
+- `nukhbashop.com` and `www.nukhbashop.com` → storefront
+- `api.nukhbashop.com` → Django API, with `/product-images/` proxied to MinIO object storage
+- `minio.nukhbashop.com` → MinIO Console
 
-Copy the remotely-managed tunnel token into `CLOUDFLARE_TUNNEL_TOKEN` in `.env` (the value must not be blank), then run `docker compose up --build -d`. Keep that token private: it authorizes a connector to your tunnel. The Cloudflare hostname routes determine the destination; Nginx routes each hostname to the appropriate internal Docker service.
+Copy the remotely-managed tunnel token into `CLOUDFLARE_TUNNEL_TOKEN` in `.env`, then run `docker compose up --build -d`. Keep that token private. Cloudflare must be authoritative DNS for the domain. The MinIO Console login uses the configured MinIO root credentials.
 
 ## Operations
 
@@ -49,3 +49,9 @@ Create a database backup in the mounted `backups/` directory:
 The backend health endpoint checks both the application and database:
 
 `/api/health/`
+
+## VPS deployment with GitHub Actions
+
+Production uses separate, immutable backend and storefront images from GitHub Container Registry (GHCR). A push to `main` builds and publishes both images. When the VPS SSH secrets are configured, the same workflow copies the Compose/Nginx deployment files to the VPS, runs database migrations, ensures the MinIO bucket exists, and starts the new release. The production stack has no public database or MinIO ports; Cloudflare Tunnel reaches Nginx inside the Compose network.
+
+Follow [`deploy/README.md`](deploy/README.md) for first-time VPS setup, the required GitHub secrets, tunnel routing, data migration, and backups. Use `.env.production.example` as the private VPS environment template. Never put its filled copy, SSH private key, Django key, database password, MinIO password, or tunnel token in Git.

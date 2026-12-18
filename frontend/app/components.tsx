@@ -20,9 +20,8 @@ function SearchIcon({ size = 20 }: { size?: number }) {
 export function cleanImageUrl(url?: string | null): string | undefined {
   if (!url) return undefined;
   return url
-    .replace(/minio-alorchoya\.newsmartagent\.com(-alorchoya\.newsmartagent\.com)+/gi, "minio-alorchoya.newsmartagent.com")
-    .replace(/^https?:\/\/minio(?::9000)?(?=\/|$)/i, "https://minio-alorchoya.newsmartagent.com")
-    .replace(/^http:\/\/minio-alorchoya/i, "https://minio-alorchoya");
+    .replace(/^(https?:\/\/)(?:minio|api)-alorchoya\.newsmartagent\.com(?:-alorchoya\.newsmartagent\.com)*/i, "https://api.nukhbashop.com")
+    .replace(/^https?:\/\/minio(?::9000)?(?=\/|$)/i, "https://api.nukhbashop.com");
 }
 
 function CartIcon() {

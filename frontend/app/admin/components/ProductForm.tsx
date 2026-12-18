@@ -144,13 +144,9 @@ export interface ProductFormData {
 
 export function cleanImageUrl(url?: string | null): string {
   if (!url) return "";
-  if (url.includes("minio:9000") || url.includes("://minio/")) {
-    return url.replace(/^https?:\/\/minio(:9000)?\/?/i, "https://minio-alorchoya.newsmartagent.com/");
-  }
-  if (url.startsWith("http://minio-alorchoya.newsmartagent.com")) {
-    return url.replace("http://", "https://");
-  }
-  return url;
+  return url
+    .replace(/^(https?:\/\/)(?:minio|api)-alorchoya\.newsmartagent\.com(?:-alorchoya\.newsmartagent\.com)*/i, "https://api.nukhbashop.com")
+    .replace(/^https?:\/\/minio(?::9000)?(?=\/|$)/i, "https://api.nukhbashop.com");
 }
 
 interface ProductFormProps {

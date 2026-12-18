@@ -19,6 +19,7 @@ services:
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+      MINIO_BROWSER_REDIRECT_URL: https://minio.nukhbashop.com
     # Direct host ports removed to prevent conflicts when running multiple projects.
     # Access MinIO via Nginx or Cloudflare Tunnel.
     volumes:

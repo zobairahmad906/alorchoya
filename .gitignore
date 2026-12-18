@@ -1,4 +1,7 @@
 .env
+.env.production
+/backups/postgres/
+/backups/product-images/
 __pycache__/
 *.py[cod]
 node_modules/

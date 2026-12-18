@@ -4,7 +4,12 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "unsafe-development-key")
 DEBUG = os.getenv("DJANGO_DEBUG", "1") == "1"
-ALLOWED_HOSTS = ["*"]
+if not DEBUG and SECRET_KEY in ("", "unsafe-development-key", "replace-me-in-production"):
+    raise RuntimeError("Set a unique DJANGO_SECRET_KEY for production.")
+ALLOWED_HOSTS = [host.strip() for host in os.getenv(
+    "DJANGO_ALLOWED_HOSTS",
+    "localhost,127.0.0.1,backend,nukhbashop.com,www.nukhbashop.com,api.nukhbashop.com,minio.nukhbashop.com",
+).split(",") if host.strip()]
 
 INSTALLED_APPS = [
     "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
@@ -13,6 +18,7 @@ INSTALLED_APPS = [
 ]
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware", "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware", "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware", "django.contrib.auth.middleware.AuthenticationMiddleware",
     "shop.middleware.BearerSessionMiddleware",
@@ -47,7 +53,7 @@ else:
     AWS_S3_ADDRESSING_STYLE = "path"
     AWS_QUERYSTRING_AUTH = False
     AWS_S3_FILE_OVERWRITE = False
-    _minio_public = os.getenv("MINIO_PUBLIC_ENDPOINT", "minio-alorchoya.newsmartagent.com").strip()
+    _minio_public = os.getenv("MINIO_PUBLIC_ENDPOINT", "api.nukhbashop.com").strip()
     if _minio_public:
         _proto = "http:" if _minio_public in ("localhost:9000", "127.0.0.1:9000") else "https:"
         AWS_S3_URL_PROTOCOL = _proto
@@ -57,15 +63,19 @@ else:
         MEDIA_URL = f"http://localhost:9000/{AWS_STORAGE_BUCKET_NAME}/"
     STORAGES = {
         "default": {"BACKEND": "storages.backends.s3boto3.S3Boto3Storage"},
-        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+        "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
     }
     LANGUAGE_CODE = "en-us"
 TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True
 STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOWED_ORIGINS = [origin.strip() for origin in os.getenv(
+    "CORS_ALLOWED_ORIGINS",
+    "http://localhost:3000,https://nukhbashop.com,https://www.nukhbashop.com",
+).split(",") if origin.strip()]
 CORS_ALLOW_CREDENTIALS = True
 SESSION_COOKIE_SAMESITE = "Lax"
 if os.getenv("COOKIE_DOMAIN"):
@@ -75,17 +85,23 @@ GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "")
 GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET", "")
 GOOGLE_REDIRECT_URI = os.getenv("GOOGLE_REDIRECT_URI", "")
 
-CSRF_TRUSTED_ORIGINS = [
+_default_csrf_origins = [
     "http://localhost:3000",
     "http://localhost:8000",
     "http://localhost",
     "http://127.0.0.1:3000",
     "http://127.0.0.1",
-    "https://alorchoya.newsmartagent.com",
-    "http://alorchoya.newsmartagent.com",
-    "https://api-alorchoya.newsmartagent.com",
-    "http://api-alorchoya.newsmartagent.com",
+    "https://nukhbashop.com",
+    "https://www.nukhbashop.com",
+    "https://api.nukhbashop.com",
+    "https://minio.nukhbashop.com",
+    "http://nukhbashop.com",
+    "http://www.nukhbashop.com",
+    "http://api.nukhbashop.com",
 ]
+CSRF_TRUSTED_ORIGINS = [origin.strip() for origin in os.getenv(
+    "CSRF_TRUSTED_ORIGINS", ",".join(_default_csrf_origins)
+).split(",") if origin.strip()]
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "shop.middleware.BearerSessionAuthentication",

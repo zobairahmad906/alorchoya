@@ -20,12 +20,12 @@ def build_media_url(file_field, request=None):
     if url.startswith("/"):
         return request.build_absolute_uri(url) if request else url
 
-    public = os.getenv("MINIO_PUBLIC_ENDPOINT", "minio-alorchoya.newsmartagent.com").strip()
+    public = os.getenv("MINIO_PUBLIC_ENDPOINT", "api.nukhbashop.com").strip()
     if not public or public in ("localhost:9000", "127.0.0.1:9000"):
         if request and request.is_secure():
-            public = "minio-alorchoya.newsmartagent.com"
+            public = "api.nukhbashop.com"
         elif os.getenv("DEBUG", "0") != "1":
-            public = "minio-alorchoya.newsmartagent.com"
+            public = "api.nukhbashop.com"
         else:
             public = "localhost:9000"
 
@@ -33,6 +33,11 @@ def build_media_url(file_field, request=None):
     public_clean = re.sub(r"^https?://", "", public).rstrip("/")
 
     cleaned = re.sub(r"^https?://minio(?::9000)?(?=/|$)", f"{scheme}://{public_clean}", url)
+    cleaned = re.sub(
+        r"^https?://(?:minio-alorchoya|api-alorchoya)\.newsmartagent\.com(?=/|$)",
+        f"{scheme}://{public_clean}",
+        cleaned,
+    )
     internal = os.getenv("MINIO_ENDPOINT", "minio:9000").strip()
     internal_clean = re.sub(r"^https?://", "", internal).rstrip("/")
     if internal_clean:
@@ -40,8 +45,8 @@ def build_media_url(file_field, request=None):
 
     # Clean any accidental duplicate hostnames
     cleaned = re.sub(
-        r"minio-alorchoya\.newsmartagent\.com(-alorchoya\.newsmartagent\.com)+",
-        "minio-alorchoya.newsmartagent.com",
+        r"api\.nukhbashop\.com(-nukhbashop\.com)+",
+        "api.nukhbashop.com",
         cleaned,
     )
 
