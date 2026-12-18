@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `Categories | ${SITE_NAME}`,
     description: `Explore the ${SITE_NAME} product catalog by category.`,
-    images: ["/alorchoya-logo.jpeg"],
+    images: ["/nukhbashop-logo.svg"],
   },
 };
 

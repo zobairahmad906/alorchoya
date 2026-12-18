@@ -145,7 +145,7 @@ export interface ProductFormData {
 export function cleanImageUrl(url?: string | null): string {
   if (!url) return "";
   return url
-    .replace(/^(https?:\/\/)(?:minio|api)-alorchoya\.newsmartagent\.com(?:-alorchoya\.newsmartagent\.com)*/i, "https://api.nukhbashop.com")
+    .replace(/^(https?:\/\/)(?:minio|api)-[^.]+\.newsmartagent\.com(?:-[^.]+\.newsmartagent\.com)*/i, "https://api.nukhbashop.com")
     .replace(/^https?:\/\/minio(?::9000)?(?=\/|$)/i, "https://api.nukhbashop.com");
 }
 

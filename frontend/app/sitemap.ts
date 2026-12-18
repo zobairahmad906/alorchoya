@@ -21,8 +21,21 @@ async function getActiveProducts(): Promise<Product[]> {
   }
 }
 
+async function getCategories(): Promise<{ slug: string }[]> {
+  try {
+    const response = await fetch(`${API_BASE}/categories/`, { next: { revalidate: 300 } });
+    if (!response.ok) return [];
+    const categories = (await response.json()) as { slug?: string }[];
+    return Array.isArray(categories)
+      ? categories.filter((category): category is { slug: string } => Boolean(category.slug))
+      : [];
+  } catch {
+    return [];
+  }
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const products = await getActiveProducts();
+  const [products, apiCategories] = await Promise.all([getActiveProducts(), getCategories()]);
   const now = new Date();
   const categories = new Map<string, Date | undefined>();
 
@@ -34,6 +47,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (!categories.has(slug) || (updatedAt && (!current || updatedAt > current))) {
       categories.set(slug, updatedAt || current);
     }
+  }
+
+  for (const category of apiCategories) {
+    if (!categories.has(category.slug)) categories.set(category.slug, undefined);
   }
 
   const entries: MetadataRoute.Sitemap = [

@@ -477,12 +477,12 @@ export function Model1DashboardPortal({
           <div className="model1-mobile-header">
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
               <div style={{ width: "32px", height: "32px", borderRadius: "50%", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: "#ecfdf5", border: "1px solid #a7f3d0" }}>
-                <img src="/alorchoya-logo.jpeg" alt="Logo" style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={(e) => { (e.currentTarget as HTMLElement).style.display = 'none'; }} />
+                <img src="/nukhbashop-logo.svg" alt="Logo" style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={(e) => { (e.currentTarget as HTMLElement).style.display = 'none'; }} />
                 <span style={{ fontSize: "16px" }}>☀️</span>
               </div>
               <div>
-                <div style={{ fontSize: "14px", fontWeight: 900, color: "#064e3b", lineHeight: 1.1 }}>Alor Chhoya</div>
-                <div style={{ fontSize: "10px", fontWeight: 700, color: "#047857" }}>আলোর ছোঁয়া</div>
+                <div style={{ fontSize: "14px", fontWeight: 900, color: "#064e3b", lineHeight: 1.1 }}>NukhbaShop</div>
+                <div style={{ fontSize: "10px", fontWeight: 700, color: "#047857" }}>NukhbaShop</div>
               </div>
             </div>
 
@@ -860,7 +860,7 @@ export function Model1DashboardPortal({
               products={products.slice(0, 5)}
               heroSlides={heroSlides}
               variant="portal"
-              eyebrow="★ আলোর ছোঁয়া মেগা পোর্টাল"
+              eyebrow="NukhbaShop ? curated shopping"
               defaultTitle="নতুন কালেকশন ও স্পেশাল ছাড় সরাসরি ফ্যাক্টরি মূল্যে"
               defaultLede="ফার্নিচার, পোশাক, জুতো, ঘড়ি ও লাইফস্টাইল পণ্য।"
               shopButtonText="এখনই অর্ডার করুন"

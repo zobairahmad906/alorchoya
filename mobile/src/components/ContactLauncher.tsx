@@ -106,7 +106,7 @@ export function ContactLauncher({ bottomOffset }: { bottomOffset?: number } = {}
           {/* 3. Messenger Option */}
           <TouchableOpacity
             style={[s.optionBtn, { backgroundColor: '#0084FF' }]}
-            onPress={() => openUrl('https://m.me/alorchoyamart')}
+            onPress={() => openUrl('https://m.me/nukhbashop')}
             activeOpacity={0.8}>
             <Ionicons name="chatbubble-ellipses" size={20} color="#fff" />
             <Text style={s.optionText}>Messenger</Text>

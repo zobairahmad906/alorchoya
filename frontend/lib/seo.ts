@@ -1,9 +1,9 @@
 import type { Product } from "../app/types";
 
 export const SITE_URL = "https://nukhbashop.com";
-export const SITE_NAME = "Alor Chhoya Mart";
+export const SITE_NAME = "NukhbaShop";
 export const DEFAULT_DESCRIPTION =
-  "বাংলাদেশে ঘর সাজানোর পণ্য, ফার্নিচার ও দৈনন্দিন পছন্দের জিনিস অনলাইনে কিনুন Alor Chhoya Mart-এ। পণ্য, দাম ও অফার দেখুন।";
+  "Shop home decor, furniture, lifestyle essentials and everyday products online in Bangladesh at NukhbaShop. Browse products, prices and current offers.";
 
 const API_BASE = (
   process.env.INTERNAL_API_URL ||

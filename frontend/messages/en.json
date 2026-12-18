@@ -3,7 +3,7 @@
     "currencySymbol": "৳",
     "close": "Close",
     "loading": "Loading...",
-    "brandName": "Alor Chhoya Mart",
+    "brandName": "NukhbaShop",
     "brandSub": "Home Decor & Living",
     "verifiedBuyer": "✓ Verified Buyer"
   },
@@ -52,7 +52,7 @@
     "offerButton": "See offers →",
     "popular": "Featured products",
     "popularText": "A selection of our most-loved pieces",
-    "why": "Why choose Alor Chhoya Mart?",
+    "why": "Why choose NukhbaShop?",
     "whyQualityTitle": "Premium Quality",
     "whyQualityDesc": "Every piece is carefully curated and inspected.",
     "whySecureTitle": "Secure Ordering",
@@ -69,7 +69,7 @@
     "discountOff": "{discount}% OFF"
   },
   "shop": {
-    "kicker": "Alor Chhoya Mart",
+    "kicker": "NukhbaShop",
     "title": "All Products",
     "subtitle": "Discover curated pieces designed for your living space.",
     "featured": "Featured",
@@ -111,7 +111,7 @@
     "apply": "Apply"
   },
   "categories": {
-    "kicker": "Alor Chhoya Mart",
+    "kicker": "NukhbaShop",
     "title": "Categories",
     "subtitle": "Explore our curated catalog by category.",
     "viewProducts": "View Products",
@@ -151,7 +151,7 @@
     "returnPolicy": "Return Policy",
     "refundPolicy": "Refund Policy",
     "contact": "Contact Us",
-    "copyright": "© 2026 Alor Chhoya Mart",
+    "copyright": "© 2026 NukhbaShop",
     "allRightsReserved": "All rights reserved"
   },
   "product": {

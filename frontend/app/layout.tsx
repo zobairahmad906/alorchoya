@@ -27,15 +27,15 @@ export const metadata: Metadata = {
     alternateLocale: ["en_US"],
     title: `${SITE_NAME} | অনলাইন শপিং বাংলাদেশ`,
     description: DEFAULT_DESCRIPTION,
-    images: [{ url: "/alorchoya-logo.jpeg", alt: `${SITE_NAME} logo` }],
+    images: [{ url: "/nukhbashop-logo.svg", alt: `${SITE_NAME} logo` }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_NAME} | অনলাইন শপিং বাংলাদেশ`,
     description: DEFAULT_DESCRIPTION,
-    images: ["/alorchoya-logo.jpeg"],
+    images: ["/nukhbashop-logo.svg"],
   },
-  icons: { icon: "/alorchoya-logo.jpeg", shortcut: "/alorchoya-logo.jpeg", apple: "/alorchoya-logo.jpeg" },
+  icons: { icon: "/nukhbashop-logo.svg", shortcut: "/nukhbashop-logo.svg", apple: "/nukhbashop-logo.svg" },
 };
 
 const siteStructuredData = {
@@ -46,7 +46,7 @@ const siteStructuredData = {
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
-      logo: `${SITE_URL}/alorchoya-logo.jpeg`,
+      logo: `${SITE_URL}/nukhbashop-logo.svg`,
     },
     {
       "@type": "WebSite",

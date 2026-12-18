@@ -373,7 +373,7 @@ export default function Home() {
 
         {/* 7. Footer Info */}
         <View style={s.footerCard}>
-          <Text style={s.footerBrand}>আলোর ছোঁয়া মার্ট</Text>
+          <Text style={s.footerBrand}>NukhbaShop</Text>
           <Text style={s.footerTagline}>
             আপনার ঘর, আপনার রুচির প্রতিচ্ছবি — বাংলাদেশের বিশ্বস্ত হোম ডেকর ও প্রাকৃতিক পণ্য ব্র্যান্ড।
           </Text>
@@ -385,7 +385,7 @@ export default function Home() {
               <Text style={s.footerContactText}>WhatsApp: 01302 111188</Text>
             </TouchableOpacity>
           </View>
-          <Text style={s.copyrightText}>© 2026 আলোর ছোঁয়া মার্ট · সর্বস্বত্ব সংরক্ষিত</Text>
+          <Text style={s.copyrightText}>NukhbaShop</Text>
         </View>
       </ScrollView>
 

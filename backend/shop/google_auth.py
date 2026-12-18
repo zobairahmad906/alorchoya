@@ -22,7 +22,7 @@ def _frontend(path="/account"):
 
 def _redirect_destination(dest):
     if (
-        dest.startswith("alorchoya://")
+        dest.startswith("nukhbashop://") or dest.startswith("alorchoya://")
         or dest.startswith("exp://")
         or dest.startswith("exps://")
     ):
@@ -46,7 +46,7 @@ def _redirect_destination(dest):
 def google_start(request):
     next_path = (request.GET.get("next") or "").strip()
     valid_prefix = (
-        next_path.startswith("alorchoya://")
+        next_path.startswith("nukhbashop://") or next_path.startswith("alorchoya://")
         or next_path.startswith("exp://")
         or next_path.startswith("exps://")
         or (next_path.startswith("/") and not next_path.startswith("//"))

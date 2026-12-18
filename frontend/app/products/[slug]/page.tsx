@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const images = productImageUrls(product);
   const socialImages = images.length
     ? images.map((url) => ({ url, alt: product.name }))
-    : [{ url: "/alorchoya-logo.jpeg", alt: `${SITE_NAME} logo` }];
+    : [{ url: "/nukhbashop-logo.svg", alt: `${SITE_NAME} logo` }];
 
   return {
     title,

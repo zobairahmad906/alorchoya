@@ -58,7 +58,7 @@ export default function SmartAgentChatScreen() {
             <Text style={s.botIcon}>🤖</Text>
             <Text style={s.headerTitle}>স্মার্ট এআই এজেন্ট</Text>
           </View>
-          <Text style={s.headerSubtitle}>আলোর ছোঁয়া লাইভ কাস্টমার সাপোর্ট</Text>
+          <Text style={s.headerSubtitle}>NukhbaShop</Text>
         </View>
 
         <TouchableOpacity

@@ -803,7 +803,7 @@ export default function CheckoutPage() {
                       type="text"
                       value={couponCode}
                       onChange={(e) => setCouponCode(e.target.value)}
-                      placeholder="কুপন কোড (যেমন: ALORCHOYA)"
+                      placeholder="কুপন কোড (যেমন: NUKHBASHOP)"
                       disabled={couponApplied}
                     />
                     <button

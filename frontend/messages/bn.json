@@ -3,8 +3,8 @@
     "currencySymbol": "৳",
     "close": "বন্ধ করুন",
     "loading": "লোড হচ্ছে...",
-    "brandName": "আলোর ছোঁয়া মার্ট",
-    "brandSub": "Alor Chhoya Mart",
+    "brandName": "NukhbaShop",
+    "brandSub": "NukhbaShop",
     "verifiedBuyer": "✓ ভেরিফাইড ক্রেতা"
   },
   "nav": {
@@ -52,7 +52,7 @@
     "offerButton": "অফার দেখুন →",
     "popular": "জনপ্রিয় পণ্য",
     "popularText": "আমাদের সবচেয়ে পছন্দের কিছু পণ্য দেখুন",
-    "why": "কেন আলোর ছোঁয়া মার্ট?",
+    "why": "Why shop at NukhbaShop?",
     "whyQualityTitle": "প্রিমিয়াম মান",
     "whyQualityDesc": "প্রতিটি পণ্য যত্নসহকারে নির্বাচিত ও পরীক্ষিত।",
     "whySecureTitle": "নিরাপদ অর্ডার",
@@ -69,7 +69,7 @@
     "discountOff": "{discount}% ছাড়"
   },
   "shop": {
-    "kicker": "আলোর ছোঁয়া মার্ট",
+    "kicker": "NukhbaShop",
     "title": "সব পণ্য",
     "subtitle": "আপনার ঘরের জন্য পছন্দের পণ্য খুঁজে নিন।",
     "featured": "জনপ্রিয়",
@@ -111,21 +111,21 @@
     "apply": "প্রয়োগ করুন"
   },
   "categories": {
-    "kicker": "আলোর ছোঁয়া মার্ট",
+    "kicker": "NukhbaShop",
     "title": "ক্যাটাগরি",
     "subtitle": "আপনার পছন্দের পণ্য খুঁজে নিন ক্যাটাগরি অনুযায়ী।",
     "viewProducts": "পণ্য দেখুন",
     "productCount": "{count}টি পণ্য"
   },
   "offers": {
-    "kicker": "বিশেষ অফার",
+    "kicker": "NukhbaShop",
     "title": "অফার ও ডিসকাউন্ট",
     "subtitle": "সীমিত সময়ের জন্য নির্বাচিত পণ্যে সাশ্রয়ী দাম।",
     "emptyTitle": "এই মুহূর্তে কোনো অফার নেই",
     "emptyDesc": "নতুন অফারের জন্য আবার ফিরে আসুন।"
   },
   "cart": {
-    "kicker": "শপিং কার্ট",
+    "kicker": "NukhbaShop",
     "title": "আপনার পছন্দের পণ্যসমূহ",
     "emptyTitle": "আপনার কার্ট বর্তমানে খালি",
     "continueShopping": "← কেনাকাটা চালিয়ে যান",
@@ -151,7 +151,7 @@
     "returnPolicy": "রিটার্ন পলিসি",
     "refundPolicy": "রিফান্ড পলিসি",
     "contact": "যোগাযোগ",
-    "copyright": "© 2026 আলোর ছোঁয়া মার্ট",
+    "copyright": "NukhbaShop",
     "allRightsReserved": "সকল স্বত্ব সংরক্ষিত"
   },
   "product": {
@@ -164,7 +164,7 @@
     "reviewsCount": "({count}টি রিভিউ)",
     "discountOff": "{amount} ছাড়",
     "shortDescription": "পণ্যের সংক্ষিপ্ত বিবরণ:",
-    "defaultDescription": "আপনার ঘরের জন্য যত্নসহকারে নির্বাচিত আসল ও মানসম্মত পণ্য। আলোর ছোঁয়া মার্ট থেকে কেনাকাটায় ১০০% গুণমান নিশ্চিত।",
+    "defaultDescription": "NukhbaShop",
     "selectQuantity": "পরিমাণ নির্বাচন করুন:",
     "remainingStock": "(অবশিষ্ট স্টক: {count})",
     "available": "উপলব্ধ",

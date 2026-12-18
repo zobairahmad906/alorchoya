@@ -426,7 +426,7 @@ export function Model2MicroDockCanvas({
                 AC
               </div>
               <div style={{ fontSize: "15px", fontWeight: 800, color: "#f8fafc", letterSpacing: "0.5px" }}>
-                Alor Chhoya
+                NukhbaShop
               </div>
             </div>
 

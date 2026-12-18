@@ -20,7 +20,7 @@ function SearchIcon({ size = 20 }: { size?: number }) {
 export function cleanImageUrl(url?: string | null): string | undefined {
   if (!url) return undefined;
   return url
-    .replace(/^(https?:\/\/)(?:minio|api)-alorchoya\.newsmartagent\.com(?:-alorchoya\.newsmartagent\.com)*/i, "https://api.nukhbashop.com")
+    .replace(/^(https?:\/\/)(?:minio|api)-[^.]+\.newsmartagent\.com(?:-[^.]+\.newsmartagent\.com)*/i, "https://api.nukhbashop.com")
     .replace(/^https?:\/\/minio(?::9000)?(?=\/|$)/i, "https://api.nukhbashop.com");
 }
 
@@ -184,7 +184,7 @@ export function Header({ currentLayout }: { currentLayout?: HomepageLayout } = {
       <header>
         <div className="wrap nav">
           <Link href="/" className="brand">
-            <img className="brand-logo" src="/alorchoya-logo.jpeg" alt={tCommon("brandName")} />
+            <img className="brand-logo" src="/nukhbashop-logo.svg" alt={tCommon("brandName")} />
             <span className="brand-name">
               {tCommon("brandName")}<small>{tCommon("brandSub")}</small>
             </span>

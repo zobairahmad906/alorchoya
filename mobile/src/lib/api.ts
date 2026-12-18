@@ -1,5 +1,5 @@
 export const API =
-  process.env.EXPO_PUBLIC_API_URL || 'https://api-alorchoya.newsmartagent.com/api';
+  process.env.EXPO_PUBLIC_API_URL || 'https://api.nukhbashop.com/api';
 
 export const WHATSAPP = 'https://wa.me/8801302111188';
 
@@ -59,9 +59,8 @@ export async function get<T>(path: string, fallback: T): Promise<T> {
 export function img(url?: string | null): string | undefined {
   if (!url) return undefined;
   return url
-    .replace(/minio-alorchoya\.newsmartagent\.com(-alorchoya\.newsmartagent\.com)+/gi, 'minio-alorchoya.newsmartagent.com')
-    .replace(/^https?:\/\/minio(?::9000)?(?=\/|$)/i, 'https://minio-alorchoya.newsmartagent.com')
-    .replace(/^http:\/\/minio-alorchoya/i, 'https://minio-alorchoya');
+    .replace(/^(https?:\/\/)(?:minio|api)-[^.]+\.newsmartagent\.com(?:-[^.]+\.newsmartagent\.com)*/i, 'https://api.nukhbashop.com')
+    .replace(/^https?:\/\/minio(?::9000)?(?=\/|$)/i, 'https://api.nukhbashop.com');
 }
 
 export function productImage(p: Product): string | undefined {

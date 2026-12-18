@@ -1,11 +1,11 @@
 ﻿{
     "expo":  {
-                 "name":  "আলোর ছোঁয়া মার্ট",
-                 "slug":  "alor-choya-mart",
+                 "name":  "NukhbaShop",
+                 "slug":  "nukhbashop",
                  "version":  "1.0.0",
                  "orientation":  "portrait",
                  "icon":  "./assets/images/icon.png",
-                 "scheme":  "alorchoya",
+                 "scheme":  "nukhbashop",
                  "userInterfaceStyle":  "light",
                  "ios":  {
                              "icon":  "./assets/expo.icon",

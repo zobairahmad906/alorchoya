@@ -15,7 +15,8 @@ type CartCtx = {
   clear: () => void;
 };
 
-const KEY = 'alor-cart-v1';
+const KEY = 'nukhbashop-cart-v1';
+const LEGACY_KEY = 'alor-cart-v1';
 const Ctx = createContext<CartCtx | null>(null);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
@@ -24,7 +25,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     AsyncStorage.getItem(KEY)
-      .then((raw) => raw && setItems(JSON.parse(raw)))
+      .then(async (raw) => {
+        const saved = raw || await AsyncStorage.getItem(LEGACY_KEY);
+        if (saved) {
+          setItems(JSON.parse(saved));
+          if (!raw) await AsyncStorage.setItem(KEY, saved);
+        }
+      })
       .catch(() => undefined)
       .finally(() => setReady(true));
   }, []);

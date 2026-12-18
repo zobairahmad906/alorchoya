@@ -82,8 +82,8 @@ export function MobileHeader({ title }: { title?: string }) {
             resizeMode="cover"
           />
           <View>
-            <Text style={s.brandTitle}>আলোর ছোঁয়া মার্ট</Text>
-            <Text style={s.brandSub}>Alor Chhoya Mart</Text>
+            <Text style={s.brandTitle}>NukhbaShop</Text>
+            <Text style={s.brandSub}>NukhbaShop</Text>
           </View>
         </Pressable>
 

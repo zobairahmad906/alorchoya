@@ -892,7 +892,7 @@ class AdminCourierBookView(APIView):
                 if provider == "steadfast":
                     client = SteadFastCourierClient(config)
                     payload = {
-                        "invoice": f"ALOR-{order.id}",
+                        "invoice": f"NUKHBA-{order.id}",
                         "recipient_name": recipient_name,
                         "recipient_phone": recipient_phone,
                         "recipient_address": recipient_address,
@@ -904,7 +904,7 @@ class AdminCourierBookView(APIView):
                     client = PathaoCourierClient(config)
                     payload = {
                         "store_id": config.store_id or 1,
-                        "merchant_order_id": f"ALOR-{order.id}",
+                        "merchant_order_id": f"NUKHBA-{order.id}",
                         "recipient_name": recipient_name,
                         "recipient_phone": recipient_phone,
                         "recipient_address": recipient_address,
@@ -1018,7 +1018,7 @@ class PathaoWebhookView(APIView):
             return response
 
         merchant_order_id = str(payload.get("merchant_order_id") or "").strip()
-        match = re.fullmatch(r"ALOR-(\d+)", merchant_order_id)
+        match = re.fullmatch(r"(?:NUKHBA|ALOR)-(\d+)", merchant_order_id)
         order = None
         if match:
             order = Order.objects.filter(pk=match.group(1), courier_provider="pathao").first()

@@ -189,7 +189,7 @@ export function ShopTheLook({ products = [] }: { products?: Product[] }) {
             <div className="lookbook-media-wrap">
               <img
                 src="/lookbook-living-room.jpg"
-                alt="Alor Chhoya Curated Living Room Inspiration"
+                alt="NukhbaShop Curated Living Room Inspiration"
                 className="lookbook-image"
                 loading="lazy"
               />

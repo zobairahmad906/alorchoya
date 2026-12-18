@@ -38,7 +38,7 @@ services:
       timeout: 5s
       retries: 10
     # Direct host ports removed to prevent conflicts when running multiple projects.
-    # Access Backend via Nginx (http://localhost/api or api-alorchoya.newsmartagent.com)
+    # Access Backend via Nginx (http://localhost/api or api.nukhbashop.com)
     depends_on:
       db:
         condition: service_healthy
@@ -58,7 +58,7 @@ services:
       - /app/node_modules
       - /app/.next
     # Direct host ports removed to prevent conflicts when running multiple projects.
-    # Access Frontend via Nginx (http://localhost or alorchoya.newsmartagent.com)
+    # Access Frontend via Nginx (http://localhost or nukhbashop.com)
     depends_on:
       backend:
         condition: service_healthy

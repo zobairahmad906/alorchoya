@@ -445,7 +445,7 @@ export default function Checkout() {
     const areaName = areas.find((o) => o.id === areaId)?.name || '';
 
     const cleanPhone = phone.replace(/\D/g, '') || 'customer';
-    const orderEmail = email.trim() || `${cleanPhone}@customer.alorchoya.com`;
+    const orderEmail = email.trim() || `${cleanPhone}@customer.nukhbashop.com`;
 
     setSubmitting(true);
     try {
@@ -722,7 +722,7 @@ export default function Checkout() {
             <View style={s.couponInputRow}>
               <TextInput
                 style={s.couponInput}
-                placeholder="কুপন কোড (যেমন: ALORCHOYA)"
+                placeholder="কুপন কোড (যেমন: NUKHBASHOP)"
                 placeholderTextColor={C.muted}
                 value={couponCode}
                 onChangeText={setCouponCode}

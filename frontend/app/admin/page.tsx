@@ -520,7 +520,7 @@ export default function AdminDashboardPage() {
       <!DOCTYPE html>
       <html>
         <head>
-          <title>ইনভয়েস মেমো #${order.id} - আলোছায়া</title>
+          <title>NukhbaShop</title>
           <style>
             body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; padding: 40px; color: #173f35; background: #fff; line-height: 1.5; }
             .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #173f35; padding-bottom: 16px; margin-bottom: 24px; }
@@ -539,8 +539,8 @@ export default function AdminDashboardPage() {
         <body>
           <div class="header">
             <div>
-              <h1 class="brand">আলোছায়া (Alorchoya)</h1>
-              <div class="tagline">বুকস & ক্রাফট শপ | আলোর সাথে পথচলা</div>
+              <h1 class="brand">NukhbaShop</h1>
+              <div class="tagline">NukhbaShop | Online Shopping</div>
             </div>
             <div>
               <h2 class="inv-title">ক্যাশ মেমো / ইনভয়েস</h2>
@@ -583,7 +583,7 @@ export default function AdminDashboardPage() {
           </div>
 
           <div class="footer">
-            ধন্যবাদ আপনার কেনাকাটার জন্য! আলোছায়া - support@alorchoya.com
+            Thank you for shopping with NukhbaShop ? support@nukhbashop.com
           </div>
 
           <script>

@@ -75,7 +75,7 @@ export default function CategoriesScreen() {
               <TouchableOpacity onPress={() => router.back()} hitSlop={10}>
                 <Ionicons name="arrow-back" size={22} color={C.forest} />
               </TouchableOpacity>
-              <Text style={s.kicker}>আলোর ছোঁয়া মার্ট</Text>
+              <Text style={s.kicker}>NukhbaShop</Text>
             </View>
             <Text style={s.title}>সব ক্যাটাগরি</Text>
             <Text style={s.sub}>আপনার পছন্দের পণ্য খুঁজে নিন ক্যাটাগরি অনুযায়ী।</Text>

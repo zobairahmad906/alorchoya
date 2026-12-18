@@ -34,7 +34,7 @@ def build_media_url(file_field, request=None):
 
     cleaned = re.sub(r"^https?://minio(?::9000)?(?=/|$)", f"{scheme}://{public_clean}", url)
     cleaned = re.sub(
-        r"^https?://(?:minio-alorchoya|api-alorchoya)\.newsmartagent\.com(?=/|$)",
+        r"^https?://(?:minio|api)-[^.]+\.newsmartagent\.com(?=/|$)",
         f"{scheme}://{public_clean}",
         cleaned,
     )
@@ -218,7 +218,7 @@ class OrderSerializer(serializers.ModelSerializer):
         coupon_code = validated_data.pop("coupon_code", "").strip().upper()
         if not validated_data.get("email"):
             clean_phone = re.sub(r"\D", "", validated_data.get("phone", "")) or "customer"
-            validated_data["email"] = f"{clean_phone}@customer.alorchoya.com"
+            validated_data["email"] = f"{clean_phone}@customer.nukhbashop.com"
         delivery_zone = validated_data.get("delivery_zone")
         location_ids = {
             "courier_city_id": validated_data.get("courier_city_id", ""),

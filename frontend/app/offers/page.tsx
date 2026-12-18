@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `Offers and discounts | ${SITE_NAME}`,
     description: `Browse current ${SITE_NAME} offers and discounts.`,
-    images: ["/alorchoya-logo.jpeg"],
+    images: ["/nukhbashop-logo.svg"],
   },
 };
 

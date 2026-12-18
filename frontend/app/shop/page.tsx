@@ -25,7 +25,7 @@ export async function generateMetadata({ searchParams }: ShopPageProps): Promise
         card: "summary_large_image",
         title: `Shop all products | ${SITE_NAME}`,
         description: `Browse the full ${SITE_NAME} online catalog.`,
-        images: ["/alorchoya-logo.jpeg"],
+        images: ["/nukhbashop-logo.svg"],
       },
     };
   }
@@ -51,7 +51,7 @@ export async function generateMetadata({ searchParams }: ShopPageProps): Promise
       card: "summary_large_image",
       title: `${title} | ${SITE_NAME}`,
       description,
-      images: ["/alorchoya-logo.jpeg"],
+      images: ["/nukhbashop-logo.svg"],
     },
   };
 }

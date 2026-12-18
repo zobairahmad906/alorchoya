@@ -276,7 +276,7 @@ class SiteSettings(models.Model):
         ("model2", "Model 2 - Cinematic Canvas & Panel (সিনেমাটিক ক্যানভাস)"),
     )
     homepage_layout = models.CharField(max_length=20, choices=LAYOUT_CHOICES, default="model1", help_text="সক্রিয় হোমপেজ মডেল")
-    site_title = models.CharField(max_length=150, blank=True, default="আলোর ছোঁয়া মার্ট")
+    site_title = models.CharField(max_length=150, blank=True, default="NukhbaShop")
     announcement_text = models.CharField(max_length=255, blank=True, default="")
     announcement_active = models.BooleanField(default=True)
     updated_at = models.DateTimeField(auto_now=True)

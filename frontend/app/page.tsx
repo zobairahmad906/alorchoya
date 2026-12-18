@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${SITE_NAME} | অনলাইন শপিং বাংলাদেশ`,
     description: DEFAULT_DESCRIPTION,
-    images: ["/alorchoya-logo.jpeg"],
+    images: ["/nukhbashop-logo.svg"],
   },
 };
 

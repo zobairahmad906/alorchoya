@@ -2549,7 +2549,7 @@ export default function DashboardClient({ initialTab = "overview" }: { initialTa
 
     }
 
-    const msg = `Assalamu Alaikum ${order.customer_name}, thank you for your order #${order.id} from Alorchoya. Total: ৳${order.total}. Status: ${(order.status_display || order.status).toUpperCase()}. If you need any assistance, please let us know!`;
+    const msg = `Assalamu Alaikum ${order.customer_name}, thank you for your order #${order.id} from NukhbaShop. Total: ৳${order.total}. Status: ${(order.status_display || order.status).toUpperCase()}. If you need any assistance, please let us know!`;
 
     return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
 
@@ -2669,7 +2669,7 @@ export default function DashboardClient({ initialTab = "overview" }: { initialTa
 
         <body>
 
-          <div class="center bold" style="font-size: 16px;">ALORCHOYA</div>
+          <div class="center bold" style="font-size: 16px;">NUKHBASHOP</div>
 
           <div class="center" style="font-size: 10px;">Books & Craft Shop</div>
 
@@ -2721,7 +2721,7 @@ export default function DashboardClient({ initialTab = "overview" }: { initialTa
 
           <div class="dashed"></div>
 
-          <div class="center" style="font-size: 10px; margin-top: 8px;">Thank you for shopping with Alorchoya!</div>
+          <div class="center" style="font-size: 10px; margin-top: 8px;">Thank you for shopping with NukhbaShop!</div>
 
         </body>
 
@@ -2823,7 +2823,7 @@ export default function DashboardClient({ initialTab = "overview" }: { initialTa
 
         <head>
 
-          <title>Invoice #${order.id} - Alorchoya</title>
+          <title>Invoice #${order.id} - NukhbaShop</title>
 
           <style>
 
@@ -2861,7 +2861,7 @@ export default function DashboardClient({ initialTab = "overview" }: { initialTa
 
             <div>
 
-              <h1 class="brand">Alorchoya</h1>
+              <h1 class="brand">NukhbaShop</h1>
 
               <div class="tagline">Books & Craft Shop | Living With Light</div>
 
@@ -2941,7 +2941,7 @@ export default function DashboardClient({ initialTab = "overview" }: { initialTa
 
           <div class="footer">
 
-            Thank you for shopping with Alorchoya! Support: support@alorchoya.com
+            Thank you for shopping with NukhbaShop! Support: support@nukhbashop.com
 
           </div>
 
@@ -3004,13 +3004,13 @@ export default function DashboardClient({ initialTab = "overview" }: { initialTa
           <Link href="/" target="_self" className="admin-sidebar-brand" style={{ textDecoration: "none" }} title="ওয়েবসাইটের হোমপেজে যান">
             <div className="admin-sidebar-brand-logo-wrap">
               <img
-                src="/alorchoya-logo.jpeg"
-                alt="Alorchoya"
+                src="/nukhbashop-logo.svg"
+                alt="NukhbaShop"
                 className="admin-sidebar-logo-img"
               />
             </div>
             <div>
-              <div className="admin-sidebar-brand-text">Alorchoya</div>
+              <div className="admin-sidebar-brand-text">NukhbaShop</div>
               <div className="admin-sidebar-brand-sub">Admin Portal</div>
             </div>
           </Link>
@@ -5526,7 +5526,7 @@ export default function DashboardClient({ initialTab = "overview" }: { initialTa
                 >
                   <div style={{ position: "relative", height: "180px", backgroundColor: "#173f35", overflow: "hidden" }}>
                     <img
-                      src="/alor_choya_model1_mega_marketplace_1795144808025.jpg"
+                      src="/nukhbashop_model1_mega_marketplace_1795144808025.jpg"
                       alt="Model 1"
                       style={{ width: "100%", height: "100%", objectFit: "cover" }}
                       onError={(e) => { (e.target as HTMLElement).style.display = "none"; }}
@@ -5594,7 +5594,7 @@ export default function DashboardClient({ initialTab = "overview" }: { initialTa
                 >
                   <div style={{ position: "relative", height: "180px", backgroundColor: "#0f172a", overflow: "hidden" }}>
                     <img
-                      src="/alorsoya_widescreen_ui_mockup_v2_1795181192737.jpg"
+                      src="/nukhbashop_widescreen_ui_mockup_v2_1795181192737.jpg"
                       alt="Model 2"
                       style={{ width: "100%", height: "100%", objectFit: "cover" }}
                       onError={(e) => { (e.target as HTMLElement).style.display = "none"; }}
@@ -7596,7 +7596,7 @@ export default function DashboardClient({ initialTab = "overview" }: { initialTa
 
                                   <a
 
-                                    href={`https://wa.me/${c.phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(`Assalamu Alaikum ${c.customer_name}, greetings from Alorchoya!`)}`}
+                                    href={`https://wa.me/${c.phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(`Assalamu Alaikum ${c.customer_name}, greetings from NukhbaShop!`)}`}
 
                                     target="_blank"
 
@@ -8782,7 +8782,7 @@ export default function DashboardClient({ initialTab = "overview" }: { initialTa
 
                   required
 
-                  placeholder="e.g. SUMMER20, ALORCHOYA"
+                  placeholder="e.g. SUMMER20, NUKHBASHOP"
 
                   value={couponForm.code}
 
