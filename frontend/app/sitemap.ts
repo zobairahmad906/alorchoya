@@ -43,7 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/offers`, lastModified: now, changeFrequency: "daily", priority: 0.7 },
   ];
 
-  for (const [slug, updatedAt] of categories) {
+  for (const [slug, updatedAt] of Array.from(categories.entries())) {
     entries.push({
       url: `${SITE_URL}/shop?category=${encodeURIComponent(slug)}`,
       lastModified: updatedAt || now,
