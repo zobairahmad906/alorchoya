@@ -26,6 +26,12 @@ For a basic seed, use Django shell:
 
 Cart state stays in the browser's local storage. Orders are persisted in PostgreSQL and appear in Django admin.
 
+## SEO
+
+The storefront generates `/robots.txt` and a live `/sitemap.xml` containing active product pages and their category pages. Product pages include canonical and social metadata plus `Product`/`Offer` JSON-LD with price in BDT, stock availability, and approved review totals when present. The site also publishes `Organization` and `WebSite` JSON-LD.
+
+After the production domain is live, add `nukhbashop.com` in Google Search Console and submit `https://nukhbashop.com/sitemap.xml`. Keep product names, descriptions, prices, stock, and image alt text accurate in Django Admin.
+
 ## Cloudflare Tunnel
 
 This project includes an Nginx reverse proxy and `cloudflared` service. In Cloudflare Zero Trust, add these published application hostnames and point each to `http://nginx:80`:

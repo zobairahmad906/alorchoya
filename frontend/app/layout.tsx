@@ -1,9 +1,10 @@
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CartProvider } from "./cart";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import { MobileBottomNav } from "./components";
+import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL, safeJsonLd } from "../lib/seo";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -11,17 +12,63 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
-export const metadata = {
-  title: "আলোর ছোঁয়া মার্ট",
-  description: "বাংলাদেশের প্রিমিয়াম হোম ডেকর ও ফার্নিচার স্টোর",
-  icons: { icon: "/alorchoya-logo.jpeg", shortcut: "/alorchoya-logo.jpeg", apple: "/alorchoya-logo.jpeg" }
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} | হোম ডেকর ও ফার্নিচার শপিং বাংলাদেশ`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "bn_BD",
+    alternateLocale: ["en_US"],
+    title: `${SITE_NAME} | অনলাইন শপিং বাংলাদেশ`,
+    description: DEFAULT_DESCRIPTION,
+    images: [{ url: "/alorchoya-logo.jpeg", alt: `${SITE_NAME} logo` }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME} | অনলাইন শপিং বাংলাদেশ`,
+    description: DEFAULT_DESCRIPTION,
+    images: ["/alorchoya-logo.jpeg"],
+  },
+  icons: { icon: "/alorchoya-logo.jpeg", shortcut: "/alorchoya-logo.jpeg", apple: "/alorchoya-logo.jpeg" },
 };
+
+const siteStructuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/alorchoya-logo.jpeg`,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      inLanguage: ["bn-BD", "en"],
+    },
+  ],
+};
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale();
   const messages = await getMessages();
   return (
     <html lang={locale}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(siteStructuredData) }}
+        />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <CartProvider>
             <>

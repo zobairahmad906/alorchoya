@@ -13,6 +13,7 @@ export type Product = {
   id: number;
   name: string;
   slug: string;
+  base_sku?: string;
   description: string;
   price: string;
   discount_price?: string | null;
@@ -23,6 +24,8 @@ export type Product = {
   reviews?: Review[];
   average_rating?: number;
   total_reviews?: number;
+  created_at?: string;
+  updated_at?: string;
 };
 
 export type CartItem = Product & { quantity: number };

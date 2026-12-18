@@ -1,8 +1,28 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "../components";
 import { formatNumber } from "../formatters";
 import type { Product } from "../types";
 import { getLocale, getTranslations } from "next-intl/server";
+import { canonicalUrl, SITE_NAME } from "../../lib/seo";
+
+export const metadata: Metadata = {
+  title: "Categories",
+  description: `Browse product categories at ${SITE_NAME}. Discover home, lifestyle, and everyday products available online in Bangladesh.`,
+  alternates: { canonical: canonicalUrl("/categories") },
+  openGraph: {
+    type: "website",
+    url: canonicalUrl("/categories"),
+    title: `Categories | ${SITE_NAME}`,
+    description: `Explore the ${SITE_NAME} product catalog by category.`,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Categories | ${SITE_NAME}`,
+    description: `Explore the ${SITE_NAME} product catalog by category.`,
+    images: ["/alorchoya-logo.jpeg"],
+  },
+};
 
 const API = process.env.INTERNAL_API_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
 

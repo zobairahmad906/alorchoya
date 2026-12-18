@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Header, ProductCatalog, CategoryFilterCards, ContactActions } from "./components";
 import { HeroSlider } from "./HeroSlider";
 import { ShopTheLook } from "./ShopTheLook";
@@ -5,10 +6,28 @@ import { Model1DashboardPortal } from "./models/Model1DashboardPortal";
 import { Model2MicroDockCanvas } from "./models/Model2MicroDockCanvas";
 import type { Product, Review, HeroSlide, Category, SiteSettings, HomepageLayout } from "./types";
 import { getTranslations } from "next-intl/server";
+import { canonicalUrl, DEFAULT_DESCRIPTION, SITE_NAME } from "../lib/seo";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 export const fetchCache = "force-no-store";
+export const metadata: Metadata = {
+  title: { absolute: `${SITE_NAME} | অনলাইন শপিং বাংলাদেশ` },
+  description: DEFAULT_DESCRIPTION,
+  alternates: { canonical: canonicalUrl("/") },
+  openGraph: {
+    type: "website",
+    url: canonicalUrl("/"),
+    title: `${SITE_NAME} | অনলাইন শপিং বাংলাদেশ`,
+    description: DEFAULT_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME} | অনলাইন শপিং বাংলাদেশ`,
+    description: DEFAULT_DESCRIPTION,
+    images: ["/alorchoya-logo.jpeg"],
+  },
+};
 
 const API = process.env.INTERNAL_API_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
 
