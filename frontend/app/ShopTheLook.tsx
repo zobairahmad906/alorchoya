@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useCart } from "./cart";
 import { formatPrice } from "./components";
 import type { Product } from "./types";
@@ -27,8 +26,7 @@ interface LookbookItem {
 }
 
 export function ShopTheLook({ products = [] }: { products?: Product[] }) {
-  const router = useRouter();
-  const { add } = useCart();
+  const { add, buyNow } = useCart();
   const locale = useLocale();
   const t = useTranslations("lookbook");
 
@@ -161,10 +159,7 @@ export function ShopTheLook({ products = [] }: { products?: Product[] }) {
 
   const handleBuyNow = (item: LookbookItem) => {
     const prod = getTargetProduct(item);
-    for (let i = 0; i < qty; i++) {
-      add(prod, false);
-    }
-    router.push("/checkout");
+    buyNow(prod, qty);
   };
 
   return (
@@ -402,13 +397,13 @@ export function ShopTheLook({ products = [] }: { products?: Product[] }) {
                     >
                       {addedNotice ? `✓ ${t("addedToCart")}` : `🛒 ${t("addToCart")}`}
                     </button>
-                    <button
-                      type="button"
+                    <Link
+                      href="/checkout"
                       className="btn btn-primary btn-quick-buy"
                       onClick={() => handleBuyNow(drawerItem)}
                     >
                       ⚡ {t("buyNow")}
-                    </button>
+                    </Link>
                   </div>
 
                   {drawerItem.slug && (

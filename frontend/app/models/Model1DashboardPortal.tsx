@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { HeroSlider } from "../HeroSlider";
 import { cleanImageUrl, ProductCard } from "../components";
 import { formatPrice } from "../formatters";
@@ -10,8 +9,7 @@ import { useCart } from "../cart";
 import type { Product, HeroSlide, Review, Category } from "../types";
 
 function LightEmeraldCard({ product, index }: { product: Product; index: number }) {
-  const router = useRouter();
-  const { add } = useCart();
+  const { add, buyNow } = useCart();
   const primaryImage = product.images?.find((x) => x.is_primary) || product.images?.[0];
   const image = cleanImageUrl(primaryImage?.card_image || primaryImage?.hero_desktop || primaryImage?.image);
   const currentPrice = product.discount_price || product.price;
@@ -27,8 +25,8 @@ function LightEmeraldCard({ product, index }: { product: Product; index: number 
     e.stopPropagation();
     e.preventDefault();
     if (!isAvailable) return;
-    add(product, false);
-    router.push("/checkout");
+    buyNow(product);
+    window.location.assign("/checkout");
   };
 
   const handleAddToCart = (e: React.MouseEvent) => {

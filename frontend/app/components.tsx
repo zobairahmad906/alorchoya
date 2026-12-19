@@ -407,7 +407,7 @@ export function Header({ currentLayout }: { currentLayout?: HomepageLayout } = {
 
 export function ProductCard({ product }: { product: Product }) {
   const router = useRouter();
-  const { add } = useCart();
+  const { add, buyNow } = useCart();
   const locale = useLocale();
   const t = useTranslations("shop");
   const primaryImage = product.images?.find(x => x.is_primary) || product.images?.[0];
@@ -428,14 +428,6 @@ export function ProductCard({ product }: { product: Product }) {
     e.preventDefault();
     if (!isAvailable) return;
     add(product, true);
-  };
-
-  const handleOrderNow = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    e.preventDefault();
-    if (!isAvailable) return;
-    add(product, false);
-    router.push("/checkout");
   };
 
   return (
@@ -472,15 +464,28 @@ export function ProductCard({ product }: { product: Product }) {
           >
             {isAvailable ? (t("addToCart") || "Add to cart") : (t("outOfStock") || "Out of stock")}
           </button>
-          <button
-            type="button"
-            className="btn btn-primary btn-order-now"
-            onClick={handleOrderNow}
-            disabled={!isAvailable}
-            title={isAvailable ? (t("orderNow") || "Order now") : (t("outOfStock") || "Out of stock")}
-          >
-            {isAvailable ? (t("orderNow") || "Order now") : (t("outOfStock") || "Out of stock")}
-          </button>
+          {isAvailable ? (
+            <Link
+              href="/checkout"
+              className="btn btn-primary btn-order-now"
+              onClick={(e) => {
+                e.stopPropagation();
+                buyNow(product);
+              }}
+              title={t("orderNow") || "Order now"}
+            >
+              {t("orderNow") || "Order now"}
+            </Link>
+          ) : (
+            <button
+              type="button"
+              className="btn btn-primary btn-order-now"
+              disabled
+              title={t("outOfStock") || "Out of stock"}
+            >
+              {t("outOfStock") || "Out of stock"}
+            </button>
+          )}
         </div>
       </div>
     </article>

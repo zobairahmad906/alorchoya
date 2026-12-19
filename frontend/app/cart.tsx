@@ -16,6 +16,7 @@ type CartContextType = {
   count: number;
   total: number;
   add: (product: Product, showPopup?: boolean) => void;
+  buyNow: (product: Product, quantity?: number) => void;
   remove: (id: number) => void;
   change: (id: number, quantity: number) => void;
   clear: () => void;
@@ -93,6 +94,26 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const buyNow = (product: Product, quantity: number = 1) => {
+    let nextItems = items;
+    const maxStock = product.stock && Number(product.stock) > 0 ? Number(product.stock) : 99;
+    for (let count = 0; count < Math.max(1, quantity); count++) {
+      const existing = nextItems.find((item) => item.id === product.id);
+      if (existing) {
+        const nextQuantity = Math.min(existing.quantity + 1, maxStock);
+        nextItems = nextItems.map((item) => item.id === product.id ? { ...item, quantity: nextQuantity } : item);
+      } else {
+        nextItems = [...nextItems, { ...product, quantity: 1 }];
+      }
+    }
+    setItems(nextItems);
+    try {
+      localStorage.setItem("atelier-cart", JSON.stringify(nextItems));
+    } catch {
+      // The in-memory cart remains available for this session.
+    }
+  };
+
   const remove = (id: number) => {
     setItems((old) => old.filter((x) => x.id !== id));
   };
@@ -120,7 +141,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const total = items.reduce((n, x) => n + Number(x.discount_price || x.price) * (x.quantity || 1), 0);
 
   return (
-    <CartContext.Provider value={{ items, count, total, add, remove, change, clear, hydrated }}>
+    <CartContext.Provider value={{ items, count, total, add, buyNow, remove, change, clear, hydrated }}>
       {children}
 
       {/* Cart Add Success Popup Modal */}

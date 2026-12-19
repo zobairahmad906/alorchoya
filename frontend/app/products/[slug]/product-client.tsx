@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useCart } from "../../cart";
 import type { Product } from "../../types";
 import { ProductReviews } from "./reviews";
@@ -10,8 +10,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { formatPrice, formatNumber } from "../../components";
 
 export default function ProductClient({ product: initialProduct }: { product: Product }) {
-  const router = useRouter();
-  const { add } = useCart();
+  const { add, buyNow } = useCart();
   const locale = useLocale();
   const t = useTranslations("product");
   const [product] = useState<Product>(initialProduct);
@@ -261,15 +260,12 @@ export default function ProductClient({ product: initialProduct }: { product: Pr
                   {isAvailable ? t("addToCart") : t("outOfStock")}
                 </button>
 
-                <button
-                  type="button"
-                  className="btn-buy-now"
-                  onClick={() => {
-                    for (let i = 0; i < quantity; i++) add(product, false);
-                    router.push("/checkout");
-                  }}
-                  disabled={!isAvailable}
-                  style={{
+                {isAvailable ? (
+                  <Link
+                    href="/checkout"
+                    className="btn-buy-now"
+                    onClick={() => buyNow(product, quantity)}
+                    style={{
                     backgroundColor: "#10b981",
                     color: "#ffffff",
                     padding: "14px",
@@ -284,10 +280,15 @@ export default function ProductClient({ product: initialProduct }: { product: Pr
                     alignItems: "center",
                     justifyContent: "center",
                     gap: "8px"
-                  }}
-                >
-                  {isAvailable ? t("buyNow") : t("outOfStock")}
-                </button>
+                    }}
+                  >
+                    {t("buyNow")}
+                  </Link>
+                ) : (
+                  <button type="button" className="btn-buy-now" disabled style={{ backgroundColor: "#10b981", color: "#ffffff", padding: "14px", borderRadius: "10px", fontWeight: 700, fontSize: "1rem", border: "none", cursor: "not-allowed", opacity: 0.6 }}>
+                    {t("outOfStock")}
+                  </button>
+                )}
               </div>
             );
           })()}
