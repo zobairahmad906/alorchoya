@@ -889,6 +889,14 @@ export default function DashboardClient({ initialTab = "overview" }: { initialTa
 
   useEffect(() => {
 
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("google_error") === "not_configured") {
+      setLoginError("Google লগইন এখন সার্ভারে কনফিগার করা নেই। পাসওয়ার্ড দিয়ে চেষ্টা করুন বা সাপোর্টে যোগাযোগ করুন।");
+      params.delete("google_error");
+      const query = params.toString();
+      window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`);
+    }
+
     fetch(getApiUrl("/auth/csrf/"), { credentials: "include" }).then(response => response.json()).then(data => setCsrfToken(data.csrfToken || "")).catch(() => undefined);
 
     fetchDashboardData();
@@ -2320,7 +2328,7 @@ export default function DashboardClient({ initialTab = "overview" }: { initialTa
 
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
 
       if (res.ok) {
 
@@ -2336,7 +2344,14 @@ export default function DashboardClient({ initialTab = "overview" }: { initialTa
 
       } else {
 
-        setLoginError(data.error || "Login failed. Please verify your credentials.");
+        const message = data.error || data.detail;
+        if (res.status === 429) {
+          setLoginError("অনেকবার চেষ্টা হয়েছে। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।");
+        } else if (res.status === 403) {
+          setLoginError(message || "এই অ্যাকাউন্টে ড্যাশবোর্ড ব্যবহারের অনুমতি নেই।");
+        } else {
+          setLoginError(message || "Login failed. Please verify your credentials.");
+        }
 
       }
 

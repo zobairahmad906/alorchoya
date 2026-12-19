@@ -55,6 +55,9 @@ def google_start(request):
         next_path = "/account"
 
     if not settings.GOOGLE_CLIENT_ID or not settings.GOOGLE_REDIRECT_URI:
+        if next_path.startswith("/") and not next_path.startswith("//"):
+            separator = "&" if "?" in next_path else "?"
+            return _redirect_destination(f"{next_path}{separator}google_error=not_configured")
         return JsonResponse({"detail": "Google OAuth is not configured."}, status=503)
 
     state_payload = {

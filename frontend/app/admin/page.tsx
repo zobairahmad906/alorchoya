@@ -387,7 +387,7 @@ export default function AdminDashboardPage() {
         credentials: "include",
         body: JSON.stringify({ username: loginUsername, password: loginPassword })
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (res.ok) {
         setError(null);
         await fetchDashboardData();
@@ -395,7 +395,14 @@ export default function AdminDashboardPage() {
           window.location.reload();
         }
       } else {
-        setLoginError(data.error || "লগইন ব্যর্থ হয়েছে। তথ্য আবার চেক করুন।");
+        const message = data.error || data.detail;
+        if (res.status === 429) {
+          setLoginError("অনেকবার চেষ্টা হয়েছে। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।");
+        } else if (res.status === 403) {
+          setLoginError(message || "এই অ্যাকাউন্টে ড্যাশবোর্ড ব্যবহারের অনুমতি নেই।");
+        } else {
+          setLoginError(message || "লগইন ব্যর্থ হয়েছে। তথ্য আবার চেক করুন।");
+        }
       }
     } catch (err) {
       setLoginError("সার্ভারের সাথে সংযোগ স্থাপন করা সম্ভব হয়নি।");

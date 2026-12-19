@@ -83,6 +83,15 @@ export default function AccountPage() {
   };
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("google_error") === "not_configured") {
+        setNotice("Google লগইন এখন সার্ভারে কনফিগার করা নেই। পরে আবার চেষ্টা করুন।");
+        params.delete("google_error");
+        const query = params.toString();
+        window.history.replaceState({}, document.title, `${window.location.pathname}${query ? `?${query}` : ""}`);
+      }
+    }
     if (typeof window !== "undefined" && window.location.search.includes("google=success")) {
       setNotice("Google অ্যাকাউন্ট দিয়ে সফলভাবে লগইন হয়েছে।");
       window.history.replaceState({}, document.title, window.location.pathname);
