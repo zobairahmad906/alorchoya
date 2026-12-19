@@ -3,6 +3,7 @@ import logging
 import hmac
 import re
 from rest_framework import generics, permissions, status
+from rest_framework.authentication import SessionAuthentication
 from rest_framework.views import APIView
 from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
 from rest_framework.response import Response
@@ -423,10 +424,28 @@ class CustomerLogout(APIView):
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.decorators import method_decorator
 
-@method_decorator(csrf_exempt, name="dispatch")
+class CsrfProtectedSessionAuthentication(SessionAuthentication):
+    """Require a CSRF token even before the login session exists."""
+
+    def enforce_csrf(self, request):
+        from rest_framework.authentication import CSRFCheck
+        from rest_framework.exceptions import PermissionDenied
+
+        request = getattr(request, "_request", request)
+        check = CSRFCheck(lambda request: None)
+        check.process_request(request)
+        reason = check.process_view(request, None, (), {})
+        if reason:
+            raise PermissionDenied(f"CSRF Failed: {reason}")
+
+    def authenticate(self, request):
+        self.enforce_csrf(request)
+        return super().authenticate(request)
+
+
 class AdminLoginView(APIView):
     permission_classes = (permissions.AllowAny,)
-    authentication_classes = []
+    authentication_classes = (CsrfProtectedSessionAuthentication,)
     throttle_scope = "admin_login"
 
     def post(self, request):
@@ -459,7 +478,7 @@ class AdminLoginView(APIView):
 # ==================== ADMIN DASHBOARD APIS ====================
 from decimal import Decimal
 from rest_framework.permissions import IsAdminUser
-from rest_framework.authentication import SessionAuthentication, BasicAuthentication
+from rest_framework.authentication import BasicAuthentication
 from django.db.models import Sum, Count, Q, F
 from django.utils import timezone
 from datetime import timedelta
@@ -467,7 +486,7 @@ from datetime import timedelta
 
 class CsrfExemptSessionAuthentication(SessionAuthentication):
     def enforce_csrf(self, request):
-        return  # Relax CSRF enforcement for authenticated staff API calls
+        return  # Existing authenticated staff APIs retain their current behavior.
 
 
 class AdminDashboardStatsView(APIView):

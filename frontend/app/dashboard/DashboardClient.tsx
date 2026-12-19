@@ -2316,11 +2316,19 @@ export default function DashboardClient({ initialTab = "overview" }: { initialTa
 
     try {
 
+      let activeCsrfToken = csrfToken;
+      if (!activeCsrfToken) {
+        const csrfResponse = await fetch(getApiUrl("/auth/csrf/"), { credentials: "include" });
+        const csrfData = await csrfResponse.json().catch(() => ({}));
+        activeCsrfToken = csrfData.csrfToken || "";
+        setCsrfToken(activeCsrfToken);
+      }
+
       const res = await fetch(getApiUrl("/admin/login/"), {
 
         method: "POST",
 
-        headers: { "Content-Type": "application/json", ...(csrfToken ? { "X-CSRFToken": csrfToken } : {}) },
+        headers: { "Content-Type": "application/json", ...(activeCsrfToken ? { "X-CSRFToken": activeCsrfToken } : {}) },
 
         credentials: "include",
 
