@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { useCart } from "../../cart";
 import type { Product } from "../../types";
 import { ProductReviews } from "./reviews";
@@ -9,6 +10,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { formatPrice, formatNumber } from "../../components";
 
 export default function ProductClient({ product: initialProduct }: { product: Product }) {
+  const router = useRouter();
   const { add } = useCart();
   const locale = useLocale();
   const t = useTranslations("product");
@@ -264,7 +266,7 @@ export default function ProductClient({ product: initialProduct }: { product: Pr
                   className="btn-buy-now"
                   onClick={() => {
                     for (let i = 0; i < quantity; i++) add(product, false);
-                    window.location.href = "/checkout";
+                    router.push("/checkout");
                   }}
                   disabled={!isAvailable}
                   style={{

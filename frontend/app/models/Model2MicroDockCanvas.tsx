@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { HeroSlider } from "../HeroSlider";
 import { cleanImageUrl } from "../components";
 import { formatPrice } from "../formatters";
@@ -9,6 +10,7 @@ import { useCart } from "../cart";
 import type { Product, HeroSlide, Review, Category } from "../types";
 
 function DarkCinematicCard({ product }: { product: Product }) {
+  const router = useRouter();
   const { add } = useCart();
   const primaryImage = product.images?.find((x) => x.is_primary) || product.images?.[0];
   const image = cleanImageUrl(primaryImage?.card_image || primaryImage?.hero_desktop || primaryImage?.image);
@@ -20,7 +22,7 @@ function DarkCinematicCard({ product }: { product: Product }) {
     e.preventDefault();
     if (!isAvailable) return;
     add(product, false);
-    window.location.href = "/checkout";
+    router.push("/checkout");
   };
 
   const handleAddToCart = (e: React.MouseEvent) => {

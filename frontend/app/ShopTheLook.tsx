@@ -164,7 +164,7 @@ export function ShopTheLook({ products = [] }: { products?: Product[] }) {
     for (let i = 0; i < qty; i++) {
       add(prod, false);
     }
-    window.location.href = "/checkout";
+    router.push("/checkout");
   };
 
   return (
