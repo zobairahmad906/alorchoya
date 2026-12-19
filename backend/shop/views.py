@@ -484,13 +484,13 @@ from django.utils import timezone
 from datetime import timedelta
 
 
-class CsrfExemptSessionAuthentication(SessionAuthentication):
+class CsrfCheckedSessionAuthentication(SessionAuthentication):
     def enforce_csrf(self, request):
-        return  # Existing authenticated staff APIs retain their current behavior.
+        return super().enforce_csrf(request)
 
 
 class AdminDashboardStatsView(APIView):
-    authentication_classes = (CsrfExemptSessionAuthentication, BasicAuthentication)
+    authentication_classes = (CsrfCheckedSessionAuthentication, BasicAuthentication)
     permission_classes = (IsAdminUser,)
 
     def get(self, request):
@@ -674,7 +674,7 @@ class AdminDashboardStatsView(APIView):
 
 
 class AdminOrderListDetailView(APIView):
-    authentication_classes = (CsrfExemptSessionAuthentication, BasicAuthentication)
+    authentication_classes = (CsrfCheckedSessionAuthentication, BasicAuthentication)
     permission_classes = (IsAdminUser,)
 
     def get(self, request, pk=None):
@@ -726,7 +726,7 @@ class AdminOrderListDetailView(APIView):
 
 
 class AdminCustomerListView(APIView):
-    authentication_classes = (CsrfExemptSessionAuthentication, BasicAuthentication)
+    authentication_classes = (CsrfCheckedSessionAuthentication, BasicAuthentication)
     permission_classes = (IsAdminUser,)
 
     def get(self, request):
@@ -816,7 +816,7 @@ class AdminCustomerListView(APIView):
 
 
 class AdminCouponView(APIView):
-    authentication_classes = (CsrfExemptSessionAuthentication, BasicAuthentication)
+    authentication_classes = (CsrfCheckedSessionAuthentication, BasicAuthentication)
     permission_classes = (IsAdminUser,)
 
     def get(self, request, pk=None):
@@ -848,7 +848,7 @@ class AdminCouponView(APIView):
 
 
 class AdminCourierConfigView(APIView):
-    authentication_classes = (CsrfExemptSessionAuthentication, BasicAuthentication)
+    authentication_classes = (CsrfCheckedSessionAuthentication, BasicAuthentication)
     permission_classes = (IsAdminUser,)
 
     def get(self, request):
@@ -877,7 +877,7 @@ class AdminCourierConfigView(APIView):
 
 
 class AdminCourierBookView(APIView):
-    authentication_classes = (CsrfExemptSessionAuthentication, BasicAuthentication)
+    authentication_classes = (CsrfCheckedSessionAuthentication, BasicAuthentication)
     permission_classes = (IsAdminUser,)
 
     def post(self, request):
@@ -975,7 +975,7 @@ class AdminCourierBookView(APIView):
 
 
 class AdminCourierTrackView(APIView):
-    authentication_classes = (CsrfExemptSessionAuthentication, BasicAuthentication)
+    authentication_classes = (CsrfCheckedSessionAuthentication, BasicAuthentication)
     permission_classes = (IsAdminUser,)
 
     def get(self, request, order_id):
@@ -1075,7 +1075,7 @@ class PathaoWebhookView(APIView):
 
 
 class AdminProductListCreateView(APIView):
-    authentication_classes = (CsrfExemptSessionAuthentication, BasicAuthentication)
+    authentication_classes = (CsrfCheckedSessionAuthentication, BasicAuthentication)
     permission_classes = (IsAdminUser,)
     parser_classes = (MultiPartParser, FormParser, JSONParser)
 
@@ -1198,7 +1198,7 @@ class AdminProductListCreateView(APIView):
 
 
 class AdminProductDetailView(APIView):
-    authentication_classes = (CsrfExemptSessionAuthentication, BasicAuthentication)
+    authentication_classes = (CsrfCheckedSessionAuthentication, BasicAuthentication)
     permission_classes = (IsAdminUser,)
     parser_classes = (MultiPartParser, FormParser, JSONParser)
 
@@ -1337,7 +1337,7 @@ class AdminProductDetailView(APIView):
 
 
 class ProductImageAssetListCreateView(APIView):
-    authentication_classes = (CsrfExemptSessionAuthentication, BasicAuthentication)
+    authentication_classes = (CsrfCheckedSessionAuthentication, BasicAuthentication)
     permission_classes = (IsAdminUser,)
     parser_classes = (MultiPartParser, FormParser)
 
@@ -1379,7 +1379,7 @@ class ProductImageAssetListCreateView(APIView):
 
 
 class ProductImageAssetReorderView(APIView):
-    authentication_classes = (CsrfExemptSessionAuthentication, BasicAuthentication)
+    authentication_classes = (CsrfCheckedSessionAuthentication, BasicAuthentication)
     permission_classes = (IsAdminUser,)
 
     def post(self, request):
@@ -1396,7 +1396,7 @@ class ProductImageAssetReorderView(APIView):
 
 
 class ProductImageAssetBulkEmbedView(APIView):
-    authentication_classes = (CsrfExemptSessionAuthentication, BasicAuthentication)
+    authentication_classes = (CsrfCheckedSessionAuthentication, BasicAuthentication)
     permission_classes = (IsAdminUser,)
 
     def get(self, request):
@@ -1452,7 +1452,7 @@ class ProductImageAssetBulkEmbedView(APIView):
 
 
 class ProductImageAssetDetailView(APIView):
-    authentication_classes = (CsrfExemptSessionAuthentication, BasicAuthentication)
+    authentication_classes = (CsrfCheckedSessionAuthentication, BasicAuthentication)
     permission_classes = (IsAdminUser,)
 
     def patch(self, request, pk):
@@ -1499,7 +1499,7 @@ class ProductImageAssetDetailView(APIView):
 
 
 class ProductImageAssetLinkView(APIView):
-    authentication_classes = (CsrfExemptSessionAuthentication, BasicAuthentication)
+    authentication_classes = (CsrfCheckedSessionAuthentication, BasicAuthentication)
     permission_classes = (IsAdminUser,)
 
     def post(self, request, asset_id):
@@ -1535,7 +1535,7 @@ class ProductImageAssetLinkView(APIView):
 
 
 class ProductImageAssetUnlinkView(APIView):
-    authentication_classes = (CsrfExemptSessionAuthentication, BasicAuthentication)
+    authentication_classes = (CsrfCheckedSessionAuthentication, BasicAuthentication)
     permission_classes = (IsAdminUser,)
 
     def delete(self, request, asset_id, link_id):
@@ -1555,7 +1555,7 @@ class ProductImageAssetUnlinkView(APIView):
 
 
 class AdminProductImageManageView(APIView):
-    authentication_classes = (CsrfExemptSessionAuthentication, BasicAuthentication)
+    authentication_classes = (CsrfCheckedSessionAuthentication, BasicAuthentication)
     permission_classes = (IsAdminUser,)
 
     def patch(self, request, pk):
@@ -1600,7 +1600,7 @@ class PublicHeroSlideListView(generics.ListAPIView):
 
 
 class AdminHeroSlideListCreateView(APIView):
-    authentication_classes = (CsrfExemptSessionAuthentication, BasicAuthentication)
+    authentication_classes = (CsrfCheckedSessionAuthentication, BasicAuthentication)
     permission_classes = (IsAdminUser,)
     parser_classes = (MultiPartParser, FormParser, JSONParser)
 
@@ -1626,7 +1626,7 @@ class AdminHeroSlideListCreateView(APIView):
 
 
 class AdminHeroSlideDetailView(APIView):
-    authentication_classes = (CsrfExemptSessionAuthentication, BasicAuthentication)
+    authentication_classes = (CsrfCheckedSessionAuthentication, BasicAuthentication)
     permission_classes = (IsAdminUser,)
     parser_classes = (MultiPartParser, FormParser, JSONParser)
 
@@ -1689,7 +1689,7 @@ class PublicSiteSettingsView(APIView):
 
 
 class AdminSiteSettingsView(APIView):
-    authentication_classes = (CsrfExemptSessionAuthentication, BasicAuthentication)
+    authentication_classes = (CsrfCheckedSessionAuthentication, BasicAuthentication)
     permission_classes = (IsAdminUser,)
 
     def get(self, request):
@@ -1716,7 +1716,7 @@ class AdminSiteSettingsView(APIView):
 
 
 class AdminCategoryListCreateView(APIView):
-    authentication_classes = (CsrfExemptSessionAuthentication, BasicAuthentication)
+    authentication_classes = (CsrfCheckedSessionAuthentication, BasicAuthentication)
     permission_classes = (IsAdminUser,)
     parser_classes = (MultiPartParser, FormParser, JSONParser)
 
@@ -1750,7 +1750,7 @@ class AdminCategoryListCreateView(APIView):
 
 
 class AdminCategoryDetailView(APIView):
-    authentication_classes = (CsrfExemptSessionAuthentication, BasicAuthentication)
+    authentication_classes = (CsrfCheckedSessionAuthentication, BasicAuthentication)
     permission_classes = (IsAdminUser,)
     parser_classes = (MultiPartParser, FormParser, JSONParser)
 
