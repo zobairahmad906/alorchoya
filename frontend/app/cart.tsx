@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
+import Link from "next/link";
 import type { CartItem, Product } from "./types";
 
 function cleanCartImg(url?: string | null): string | undefined {
@@ -292,12 +293,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
                 >
                   🛒 কার্ট দেখুন
                 </a>
-                <a
+                <Link
                   href="/checkout"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    window.location.href = "/checkout";
-                  }}
                   className="cart-popup-checkout-btn"
                   style={{
                     padding: "12px 14px",
@@ -323,7 +320,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
                   <span style={{ position: "relative", zIndex: 2, display: "inline-flex", alignItems: "center", gap: "6px" }}>
                     ⚡ অর্ডার সম্পন্ন করুন ➔
                   </span>
-                </a>
+                </Link>
               </div>
               <style>{`
                 @keyframes auroraWave {

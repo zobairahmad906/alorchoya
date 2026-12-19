@@ -435,7 +435,7 @@ export function ProductCard({ product }: { product: Product }) {
     e.preventDefault();
     if (!isAvailable) return;
     add(product, false);
-    window.location.href = "/checkout";
+    router.push("/checkout");
   };
 
   return (

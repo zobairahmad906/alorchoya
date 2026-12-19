@@ -134,13 +134,9 @@ export default function CartPage() {
 
                 {/* Mobile / Inline High-Conversion Checkout Prompt */}
                 <div className="mobile-cart-prompt">
-                  <a
+                  <Link
                     href="/checkout"
                     className="checkout-btn"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      window.location.href = "/checkout";
-                    }}
                   >
                     <span className="checkout-btn-content">
                       <span className="checkout-btn-icon">⚡</span>
@@ -152,7 +148,7 @@ export default function CartPage() {
                     <span className="checkout-btn-sub">
                       ক্যাশ অন ডেলিভারি • দ্রুত ও নিরাপদ শিপিং
                     </span>
-                  </a>
+                  </Link>
                 </div>
               </section>
 
@@ -178,13 +174,9 @@ export default function CartPage() {
                   </div>
                 </div>
 
-                <a
+                <Link
                   href="/checkout"
                   className="checkout-btn"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    window.location.href = "/checkout";
-                  }}
                 >
                   <span className="checkout-btn-content">
                     <span className="checkout-btn-icon">⚡</span>
@@ -196,7 +188,7 @@ export default function CartPage() {
                   <span className="checkout-btn-sub">
                     ক্যাশ অন ডেলিভারি • দ্রুত ও নিরাপদ শিপিং
                   </span>
-                </a>
+                </Link>
 
                 <div className="trust-badge">
                   🛡️ <span>{t("trustBadge")}</span>
