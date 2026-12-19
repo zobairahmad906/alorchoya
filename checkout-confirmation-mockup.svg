@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1040" viewBox="0 0 1440 1040">
+  <defs>
+    <linearGradient id="backdrop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b332e"/><stop offset="1" stop-color="#33443e"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#087b5a"/><stop offset="1" stop-color="#0eaa7b"/></linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#101b18" flood-opacity=".26"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <rect width="1440" height="1040" fill="#edf2ef"/>
+  <g opacity=".54" filter="url(#soft)">
+    <rect x="0" y="0" width="1440" height="110" fill="#fffdf8"/>
+    <rect x="90" y="155" width="320" height="180" rx="22" fill="#b6c5bc"/><rect x="450" y="155" width="320" height="180" rx="22" fill="#c8b9a9"/><rect x="810" y="155" width="320" height="180" rx="22" fill="#b6c5bc"/>
+    <rect x="90" y="375" width="320" height="180" rx="22" fill="#c8b9a9"/><rect x="450" y="375" width="320" height="180" rx="22" fill="#b6c5bc"/><rect x="810" y="375" width="320" height="180" rx="22" fill="#c8b9a9"/>
+  </g>
+  <rect width="1440" height="1040" fill="#111b1a" opacity=".56"/>
+  <g filter="url(#shadow)">
+    <rect x="92" y="48" width="1256" height="944" rx="28" fill="#ffffff"/>
+    <path d="M120 48h1200a28 28 0 0 1 28 28v150H92V76a28 28 0 0 1 28-28z" fill="#fbfdfb"/>
+  </g>
+  <g font-family="Hind Siliguri, Noto Sans Bengali, sans-serif" fill="#1c2931">
+    <text x="138" y="102" font-size="18" font-weight="700" fill="#087b5a" letter-spacing="1">NUKHBASHOP  /  অর্ডার</text>
+    <text x="138" y="157" font-size="36" font-weight="700">অর্ডার নিশ্চিত করুন</text>
+    <text x="138" y="188" font-size="17" fill="#64748b">সব তথ্য এক জায়গায় পূরণ করে অর্ডারটি নিশ্চিত করুন</text>
+    <circle cx="1294" cy="105" r="25" fill="#f1f5f4"/><path d="m1285 96 18 18m0-18-18 18" stroke="#64748b" stroke-width="2.6" stroke-linecap="round"/>
+    <rect x="138" y="207" width="1164" height="1" fill="#e4eae7"/>
+    <text x="138" y="254" font-size="22" font-weight="700">আপনার তথ্য</text>
+    <text x="138" y="283" font-size="15" fill="#718096">যে নম্বরে কুরিয়ার যোগাযোগ করবে সেটি দিন</text>
+    <text x="138" y="326" font-size="15" font-weight="600">সম্পূর্ণ নাম *</text>
+    <rect x="138" y="340" width="538" height="54" rx="10" fill="#fff" stroke="#cbd5e1"/>
+    <text x="158" y="374" font-size="16" fill="#8995a5">আপনার নাম লিখুন</text>
+    <text x="138" y="428" font-size="15" font-weight="600">মোবাইল নম্বর *</text>
+    <rect x="138" y="442" width="538" height="54" rx="10" fill="#fff" stroke="#cbd5e1"/>
+    <text x="158" y="476" font-size="16" fill="#8995a5">01XXXXXXXXX</text>
+    <text x="138" y="530" font-size="15" font-weight="600">ইমেইল (ঐচ্ছিক)</text>
+    <rect x="138" y="544" width="538" height="54" rx="10" fill="#fff" stroke="#cbd5e1"/>
+    <text x="158" y="578" font-size="16" fill="#8995a5">you@example.com</text>
+    <text x="138" y="640" font-size="22" font-weight="700">ডেলিভারির ঠিকানা</text>
+    <text x="138" y="674" font-size="15" font-weight="600">বাড়ি, রোড ও এলাকার বিস্তারিত ঠিকানা *</text>
+    <rect x="138" y="688" width="538" height="78" rx="10" fill="#fff" stroke="#cbd5e1"/>
+    <text x="158" y="722" font-size="16" fill="#8995a5">বাসা/ফ্ল্যাট, রোড, এলাকা</text>
+    <rect x="138" y="790" width="170" height="54" rx="10" fill="#fff" stroke="#cbd5e1"/><text x="156" y="823" font-size="15" fill="#7a8796">শহর নির্বাচন ▾</text>
+    <rect x="322" y="790" width="170" height="54" rx="10" fill="#fff" stroke="#cbd5e1"/><text x="340" y="823" font-size="15" fill="#7a8796">জোন নির্বাচন ▾</text>
+    <rect x="506" y="790" width="170" height="54" rx="10" fill="#fff" stroke="#cbd5e1"/><text x="524" y="823" font-size="15" fill="#7a8796">এলাকা নির্বাচন ▾</text>
+    <rect x="138" y="875" width="538" height="58" rx="12" fill="#ecfdf5" stroke="#b7e4d0"/>
+    <circle cx="164" cy="904" r="10" fill="#0e9f6e"/><path d="m159 904 4 4 7-8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="185" y="911" font-size="16" font-weight="600" fill="#14734f">ক্যাশ অন ডেলিভারি</text>
+
+    <rect x="718" y="232" width="538" height="701" rx="18" fill="#f8faf9" stroke="#e3eae6"/>
+    <text x="750" y="277" font-size="23" font-weight="700">আপনার অর্ডার</text>
+    <text x="750" y="306" font-size="15" fill="#718096">পণ্য ও পরিমাণ যাচাই করে নিন</text>
+    <rect x="750" y="328" width="474" height="104" rx="14" fill="#fff" stroke="#e4eae7"/>
+    <rect x="766" y="344" width="72" height="72" rx="10" fill="#e5e7df"/>
+    <path d="M775 399h54M782 393v-28h39v28M790 365v-8h23v8M787 377h8m9 0h8" stroke="#826a50" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <text x="854" y="367" font-size="17" font-weight="700">ন্যাচারাল টিভার কফি টেবিল</text>
+    <text x="854" y="398" font-size="15" fill="#718096">পরিমাণ: ১</text>
+    <text x="1205" y="389" font-size="17" font-weight="700" text-anchor="end" fill="#087b5a">৳ ৮,৬০০</text>
+    <text x="750" y="479" font-size="17" font-weight="700">কুপন কোড</text>
+    <rect x="750" y="492" width="334" height="50" rx="10" fill="#fff" stroke="#cbd5e1"/><text x="768" y="523" font-size="15" fill="#8995a5">কুপন কোড লিখুন</text>
+    <rect x="1096" y="492" width="128" height="50" rx="10" fill="#e8f5ef" stroke="#b7e4d0"/><text x="1160" y="523" text-anchor="middle" font-size="15" font-weight="700" fill="#087b5a">প্রয়োগ</text>
+    <rect x="750" y="568" width="474" height="1" fill="#e0e7e3"/>
+    <text x="750" y="606" font-size="16" fill="#64748b">পণ্যের মূল্য</text><text x="1224" y="606" font-size="16" text-anchor="end">৳ ৮,৬০০</text>
+    <text x="750" y="646" font-size="16" fill="#64748b">ডেলিভারি চার্জ</text><text x="1224" y="646" font-size="16" text-anchor="end">এলাকা বাছাই করুন</text>
+    <text x="750" y="685" font-size="14" fill="#82908a">এলাকা নির্বাচন করলে চার্জ দেখাবে</text>
+    <rect x="750" y="710" width="474" height="1" fill="#e0e7e3"/>
+    <text x="750" y="753" font-size="20" font-weight="700">সর্বমোট</text><text x="1224" y="753" font-size="23" text-anchor="end" font-weight="700" fill="#087b5a">৳ ৮,৬০০ + ডেলিভারি</text>
+    <rect x="750" y="790" width="474" height="1" fill="#e0e7e3"/>
+    <text x="750" y="827" font-size="15" fill="#64748b">পেমেন্ট পদ্ধতি</text><text x="1224" y="827" font-size="15" text-anchor="end" font-weight="600">ক্যাশ অন ডেলিভারি</text>
+    <rect x="750" y="856" width="474" height="60" rx="12" fill="url(#green)"/>
+    <text x="987" y="894" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">অর্ডার নিশ্চিত করুন  →</text>
+    <text x="987" y="958" text-anchor="middle" font-size="14" fill="#6b7c72">নিশ্চিত করার আগে সব তথ্য আবার দেখে নিন</text>
+  </g>
+</svg>

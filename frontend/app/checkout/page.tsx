@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Header, cleanImageUrl } from "../components";
 import { useCart } from "../cart";
 
@@ -20,6 +21,7 @@ function normalizeLocations(rows: Record<string, unknown>[], level: "cities" | "
 }
 
 export default function CheckoutPage() {
+  const router = useRouter();
   const { items, total, clear } = useCart();
   const [orderSuccess, setOrderSuccess] = useState<{ id: string; number?: string } | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
@@ -61,6 +63,24 @@ export default function CheckoutPage() {
   const [selectedAddressId, setSelectedAddressId] = useState<number | null>(null);
   const [autoResolving, setAutoResolving] = useState(false);
   const pendingAddressRef = useRef<{ id: number; recipient_name: string; phone: string; address: string; district: string; upazila?: string } | null>(null);
+
+  useEffect(() => {
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = oldOverflow;
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !submitting) router.back();
+    };
+    window.addEventListener("keydown", handleEscape);
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [router, submitting]);
 
   useEffect(() => {
     // 1. Fetch CSRF token
@@ -428,15 +448,29 @@ export default function CheckoutPage() {
   return (
     <>
       <Header />
-      <main className="checkout-page-wrapper">
-        <div className="checkout-container">
+      <main
+        className="checkout-page-wrapper"
+        onMouseDown={(event) => {
+          if (event.target === event.currentTarget && !submitting) router.back();
+        }}
+      >
+        <div className="checkout-container" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+          <button
+            type="button"
+            className="checkout-header-close"
+            aria-label="Close checkout"
+            onClick={() => router.back()}
+            disabled={submitting}
+          >
+            ×
+          </button>
           
           {/* Header Title */}
           <div className="checkout-header-text">
             <span className="checkout-badge">
               🔒 100% নিরাপদ চেকআউট
             </span>
-            <h1 className="checkout-title">
+            <h1 className="checkout-title" id="checkout-title">
               অর্ডার চূড়ান্ত করুন
             </h1>
             <p className="checkout-sub">
@@ -852,17 +886,65 @@ export default function CheckoutPage() {
 
       <style jsx>{`
         .checkout-page-wrapper {
-          padding: 40px 16px 80px;
-          background-color: #f8fafc;
-          min-height: 85vh;
+          position: fixed;
+          inset: 0;
+          z-index: 10000;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 24px 16px;
+          background: rgba(15, 23, 42, 0.62);
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+          min-height: 100dvh;
+          overflow-y: auto;
         }
         .checkout-container {
-          max-width: 1100px;
-          margin: 0 auto;
+          position: relative;
+          width: min(1180px, 100%);
+          max-height: calc(100dvh - 48px);
+          overflow-y: auto;
+          max-width: 1180px;
+          margin: auto;
+          padding: 34px 38px 38px;
+          border: 1px solid rgba(226, 232, 240, 0.9);
+          border-radius: 24px;
+          background: #ffffff;
+          box-shadow: 0 28px 90px rgba(15, 23, 42, 0.34);
+          scrollbar-gutter: stable;
+        }
+        .checkout-header-close {
+          position: absolute;
+          top: 24px;
+          right: 26px;
+          z-index: 1;
+          display: grid;
+          width: 42px;
+          height: 42px;
+          place-items: center;
+          padding: 0;
+          border: 1px solid #e2e8f0;
+          border-radius: 50%;
+          background: #f8fafc;
+          color: #64748b;
+          font-size: 1.8rem;
+          line-height: 1;
+          cursor: pointer;
+          transition: background .18s ease, color .18s ease, transform .18s ease;
+        }
+        .checkout-header-close:hover:not(:disabled) {
+          background: #ecfdf5;
+          color: #047857;
+          transform: rotate(90deg);
+        }
+        .checkout-header-close:disabled {
+          cursor: wait;
+          opacity: .55;
         }
         .checkout-header-text {
-          margin-bottom: 32px;
-          text-align: center;
+          margin-bottom: 22px;
+          padding-right: 56px;
+          text-align: left;
         }
         .checkout-badge {
           font-size: 0.85rem;
@@ -1384,6 +1466,29 @@ export default function CheckoutPage() {
           }
         }
         @media (max-width: 600px) {
+          .checkout-page-wrapper {
+            align-items: stretch;
+            padding: 0;
+          }
+          .checkout-container {
+            width: 100%;
+            max-height: 100dvh;
+            min-height: 100dvh;
+            margin: 0;
+            padding: 24px 16px 30px;
+            border: 0;
+            border-radius: 0;
+          }
+          .checkout-header-close {
+            top: 16px;
+            right: 14px;
+            width: 38px;
+            height: 38px;
+          }
+          .checkout-header-text {
+            padding-right: 44px;
+            margin-bottom: 18px;
+          }
           .contact-inputs-grid, .zones-grid {
             grid-template-columns: 1fr;
           }
